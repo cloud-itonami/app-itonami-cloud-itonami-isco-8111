@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MineQuarrySite } from './MineQuarrySite.js';
+import type { Isco8111SchemeEntry } from './Isco8111SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExtractionLogRecord {
+export namespace Isco8111Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'depthMeters'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'loggedAt'
-    | 'shiftId'
-    | 'siteCode'
-    | 'tonnageExtracted'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly site: $SingleLinkAccessor<MineQuarrySite>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8111SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +52,9 @@ export namespace ExtractionLogRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DepthMeters'
-     */
-    readonly depthMeters: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace ExtractionLogRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShiftId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteCode'
+     *   display name: 'RootCid'
      */
-    readonly siteCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TonnageExtracted'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tonnageExtracted: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ExtractionLogRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExtractionLogRecord, ExtractionLogRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8111Receipt, Isco8111Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExtractionLogRecord.Props = keyof ExtractionLogRecord.Props,
-  > = $Osdk.Instance<ExtractionLogRecord, OPTIONS, K>;
+    K extends keyof Isco8111Receipt.Props = keyof Isco8111Receipt.Props,
+  > = $Osdk.Instance<Isco8111Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExtractionLogRecord.Props = keyof ExtractionLogRecord.Props,
+    K extends keyof Isco8111Receipt.Props = keyof Isco8111Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExtractionLogRecord extends $ObjectTypeDefinition {
+export interface Isco8111Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExtractionLogRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8111Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExtractionLogRecord.ObjectSet;
-    props: ExtractionLogRecord.Props;
-    linksType: ExtractionLogRecord.Links;
-    strictProps: ExtractionLogRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ExtractionLogRecord';
-    description: 'A single record of mining or quarrying extraction progress at a site, including tonnage, depth, and shift attribution.';
-    displayName: 'Extraction Log Record';
+    objectSet: Isco8111Receipt.ObjectSet;
+    props: Isco8111Receipt.Props;
+    linksType: Isco8111Receipt.Links;
+    strictProps: Isco8111Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8111Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8111.';
+    displayName: 'ISCO-8111 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ExtractionLogRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      site: $ObjectMetadata.Link<MineQuarrySite, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8111SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +187,9 @@ export interface ExtractionLogRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepthMeters'
-       */
-      depthMeters: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface ExtractionLogRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'ReceiptId'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCode'
+       *   display name: 'RootCid'
        */
-      siteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TonnageExtracted'
+       *   display name: 'SchemeEntryId'
        */
-      tonnageExtracted: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ExtractionLogRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ExtractionLogRecord';
+    rid: 'ri.Isco8111Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ExtractionLogRecord = {
+export const Isco8111Receipt = {
   type: 'object',
-  apiName: 'ExtractionLogRecord',
+  apiName: 'Isco8111Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExtractionLogRecord',
+    rid: 'ri.Isco8111Receipt',
   },
-} satisfies ExtractionLogRecord & { internalDoNotUseMetadata: { rid: string } } as ExtractionLogRecord;
+} satisfies Isco8111Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8111Receipt;
