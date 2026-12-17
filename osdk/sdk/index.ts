@@ -1,22 +1,16 @@
-export {
-  assignCrewToShift,
-  logExtractionProgress,
-  raiseSafetyConcern,
-  recordGovernorDecision,
-  submitEquipmentOrder,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CrewShiftAssignment,
-  EquipmentOrderRequest,
-  ExtractionLogRecord,
-  GovernorDecisionRecord,
-  MineQuarrySite,
-  SafetyConcernFlag,
+  RepositoryAnchor,
+  Isco8111ConceptNode,
+  Isco8111CrosswalkEdge,
+  Isco8111Receipt,
+  Isco8111SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

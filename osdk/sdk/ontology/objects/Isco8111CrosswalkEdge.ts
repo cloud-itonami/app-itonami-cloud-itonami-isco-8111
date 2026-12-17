@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExtractionLogRecord } from './ExtractionLogRecord.js';
-import type { CrewShiftAssignment } from './CrewShiftAssignment.js';
-import type { SafetyConcernFlag } from './SafetyConcernFlag.js';
-import type { EquipmentOrderRequest } from './EquipmentOrderRequest.js';
-import type { GovernorDecisionRecord } from './GovernorDecisionRecord.js';
+import type { Isco8111ConceptNode } from './Isco8111ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MineQuarrySite {
+export namespace Isco8111CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeCrewCount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastInspectionAt'
-    | 'siteCode'
-    | 'siteName'
-    | 'siteType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crewShifts: CrewShiftAssignment.ObjectSet;
-    readonly equipmentOrders: EquipmentOrderRequest.ObjectSet;
-    readonly extractionLogs: ExtractionLogRecord.ObjectSet;
-    readonly safetyFlags: SafetyConcernFlag.ObjectSet;
-    readonly site: $SingleLinkAccessor<GovernorDecisionRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8111ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveCrewCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeCrewCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +58,15 @@ export namespace MineQuarrySite {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,33 +82,33 @@ export namespace MineQuarrySite {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteType'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,35 +124,35 @@ export namespace MineQuarrySite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MineQuarrySite, MineQuarrySite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8111CrosswalkEdge, Isco8111CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MineQuarrySite.Props = keyof MineQuarrySite.Props,
-  > = $Osdk.Instance<MineQuarrySite, OPTIONS, K>;
+    K extends keyof Isco8111CrosswalkEdge.Props = keyof Isco8111CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8111CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MineQuarrySite.Props = keyof MineQuarrySite.Props,
+    K extends keyof Isco8111CrosswalkEdge.Props = keyof Isco8111CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MineQuarrySite extends $ObjectTypeDefinition {
+export interface Isco8111CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MineQuarrySite';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8111CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MineQuarrySite.ObjectSet;
-    props: MineQuarrySite.Props;
-    linksType: MineQuarrySite.Links;
-    strictProps: MineQuarrySite.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MineQuarrySite';
-    description: 'A physical mine or quarry site under coordination management, serving as the anchor for all operational records.';
-    displayName: 'Mine or Quarry Site';
+    objectSet: Isco8111CrosswalkEdge.ObjectSet;
+    props: Isco8111CrosswalkEdge.Props;
+    linksType: Isco8111CrosswalkEdge.Links;
+    strictProps: Isco8111CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8111CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8111 concepts to external registries.';
+    displayName: 'ISCO-8111 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,28 +160,30 @@ export interface MineQuarrySite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewShifts: $ObjectMetadata.Link<CrewShiftAssignment, true>;
-      equipmentOrders: $ObjectMetadata.Link<EquipmentOrderRequest, true>;
-      extractionLogs: $ObjectMetadata.Link<ExtractionLogRecord, true>;
-      safetyFlags: $ObjectMetadata.Link<SafetyConcernFlag, true>;
-      site: $ObjectMetadata.Link<GovernorDecisionRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8111ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveCrewCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeCrewCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +193,15 @@ export interface MineQuarrySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,33 +217,33 @@ export interface MineQuarrySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'TargetConceptCode'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteType'
+       *   display name: 'TargetSchemeCode'
        */
-      siteType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,21 +257,21 @@ export interface MineQuarrySite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MineQuarrySite';
+    rid: 'ri.Isco8111CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MineQuarrySite = {
+export const Isco8111CrosswalkEdge = {
   type: 'object',
-  apiName: 'MineQuarrySite',
+  apiName: 'Isco8111CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MineQuarrySite',
+    rid: 'ri.Isco8111CrosswalkEdge',
   },
-} satisfies MineQuarrySite & { internalDoNotUseMetadata: { rid: string } } as MineQuarrySite;
+} satisfies Isco8111CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8111CrosswalkEdge;
